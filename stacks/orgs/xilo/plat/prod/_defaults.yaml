@@ -1,0 +1,15 @@
+import:
+  - orgs/xilo/plat/_defaults
+  - mixins/stage/prod
+
+terraform:
+  backend:
+    s3:
+      bucket: xilo-plat-use1-prod-tfstate
+      dynamodb_table: xilo-plat-use1-prod-tfstate-lock
+      role_arn: arn:aws:iam::077551214723:role/xilo-plat-prod-tfstate
+      key: terraform.tfstate
+
+  remote_state_backend:
+    s3:
+      role_arn: arn:aws:iam::077551214723:role/xilo-plat-prod-tfstate-ro

@@ -1,0 +1,46 @@
+components:
+  terraform:
+    tfstate-backend:
+      settings:
+        spacelift:
+          workspace_enabled: false
+      backend:
+        s3:
+          profile: null
+          role_arn: null
+      vars:
+        name: tfstate
+        force_destroy: false
+        prevent_unencrypted_uploads: true
+        enable_server_side_encryption: true
+        access_roles:
+          default: &access-template
+            write_enabled: true
+            allowed_roles:
+              plat-identity: ["admin", "devops", "managers", "poweruser", "spacelift"]
+            denied_roles: {}
+            allowed_permission_sets:
+              plat-root:
+                - TerraformUpdateAccess
+              plat-identity:
+                - AdministratorAccess
+                - IdentityManagersTeamAccess
+            denied_permission_sets: {}
+            allowed_principal_arns: []
+            denied_principal_arns: []
+          # Create read-only role for remote state access
+          ro: &ro-access-template
+            <<: *access-template
+            write_enabled: false
+            allowed_roles:
+              # Although maps are merged, lists are not merged, so we need to explicitly add all the roles we want to allow
+              # if we want to override the roles from the access template.
+              # "terraform" should be removed as part of identity account cleanup.
+              plat-identity: ["admin", "devops", "managers", "poweruser", "spacelift"]
+              plat-root: ["admin"]
+            allowed_permission_sets:
+              plat-root:
+                - TerraformUpdateAccess
+              plat-identity:
+                - AdministratorAccess
+                - IdentityDevopsTeamAccess

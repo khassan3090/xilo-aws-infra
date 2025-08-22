@@ -1,0 +1,16 @@
+apiVersion: atmos/v1
+kind: AtmosVendorConfig
+metadata:
+  name: my-vendor-config
+  description: Example Atmos vendoring manifest
+spec:
+  sources:
+    - component: "ipinfo"
+      source: "github.com/cloudposse/atmos.git//examples/demo-library/ipinfo?ref={{.Version}}"
+      version: "main"
+      targets:
+        - "components/terraform/{{.Component}}"
+      included_paths:
+        - "**/*.tf"
+        # If the component's folder has the `modules` sub-folder, it needs to be explicitly defined
+        - "**/modules/**"

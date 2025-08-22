@@ -1,0 +1,7 @@
+import:
+  - orgs/xilo/plat/dev/_defaults
+  - mixins/region/global-region
+  # - catalog/account-map
+  # - catalog/account
+  # - catalog/cloudtrail
+  # - catalog/account-settings
