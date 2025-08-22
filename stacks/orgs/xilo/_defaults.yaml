@@ -34,4 +34,4 @@ terraform:
   #   spacelift:
   #     # enable spacelift by default
   #     workspace_enabled: true
-  #     worker_pool_name: cch-core-use1-auto-spacelift-worker-pool
+  #     worker_pool_name: xilo-core-use1-auto-spacelift-worker-pool

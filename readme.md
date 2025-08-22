@@ -1,6 +1,6 @@
 # infrastructure
 
-This repository defines the cch infrastructure developed
+This repository defines the xilo infrastructure developed
 with [Cloud Posse](https://cloudposse.com/) in 2H22.
 
 
@@ -29,7 +29,7 @@ Verify authorization is setup properly by running `assume-role`:
 
 ```bash
 assume-role                      # see all roles you can jump to interactively
-assume-role cch-identity # jump into a role to run commands against
+assume-role xilo-identity # jump into a role to run commands against
 ```
 
 You will also want to make sure your VPN is setup as this will allow you to connect to our live Kubernetes clusters with `kubectl` inside of Geodesic.
@@ -102,7 +102,7 @@ Source tools.
     or
 
     ```console
-    cch
+    xilo
     ```
 
 ### Preferences
